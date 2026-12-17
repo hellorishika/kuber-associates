@@ -355,12 +355,11 @@ section{position:relative}
 /* ═══ bigger header, orange name ═══ */
 .top .wrap{height:96px}
 .top .logo .k{width:104px;height:78px}
-.top .logo .t{font-size:1.9rem;color:var(--ember)}
+.top .logo .t{font-size:2.4rem;color:var(--ember)}
 .top .logo .s{font-size:11px}
-@media (max-width:600px){.top .wrap{height:84px;gap:10px}.top .logo .k{width:72px;height:54px}.top .logo .t{font-size:1.55rem}.top .logo .s{font-size:8px}}
-@media (max-width:380px){.top .wrap{padding:0 12px}.top .logo .k{width:60px;height:45px}.top .logo .t{font-size:1.4rem}.top .logo .s{font-size:7.5px}}
-@media (min-width:900px) and (max-width:1039px){.top .logo .k{width:80px;height:60px}.top .logo .s{font-size:8.5px;letter-spacing:.1em}.top .menu{gap:18px;margin-right:0;white-space:nowrap}}
-
+@media (max-width:600px){.top .wrap{height:84px;gap:10px}.top .logo .k{width:72px;height:54px}.top .logo .t{font-size:1.8rem}.top .logo .s{font-size:8px}}
+@media (max-width:380px){.top .wrap{padding:0 12px}.top .logo .k{width:60px;height:45px}.top .logo .t{font-size:1.55rem}.top .logo .s{font-size:7.5px}}
+@media (min-width:900px) and (max-width:1039px){.top .logo .k{width:80px;height:60px}.top .logo .t{font-size:2rem}.top .logo .s{font-size:8.5px;letter-spacing:.1em}.top .menu{gap:18px;margin-right:0;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -897,6 +896,42 @@ section{position:relative}
   } else {
     [].forEach.call(cs, function(el){ render(el, +el.dataset.to); });
   }
+})();
+</script>
+
+<!-- ══════ LOGO ZOOM ══════ -->
+<style>
+.logo-btn{flex:none;padding:0;border:0;background:none;cursor:zoom-in;border-radius:9px;margin-right:-6px}
+/* same sizes as the header logo, since the script moves it into this button */
+.logo-btn .k{display:block;width:104px;height:78px;border-radius:9px;background:#fff;object-fit:contain;padding:2px}
+@media (min-width:900px) and (max-width:1039px){.logo-btn .k{width:80px;height:60px}}
+@media (max-width:600px){.logo-btn .k{width:72px;height:54px}}
+@media (max-width:380px){.logo-btn .k{width:60px;height:45px}}
+@media (max-width:600px){.logo-btn{margin-right:-1px}}
+.logo-pop{padding:12px;border:0;border-radius:18px;background:#fff;width:min(92vw,720px,110vh);cursor:zoom-out}
+.logo-pop img{width:100%;height:auto}
+.logo-pop::backdrop{background:rgba(9,12,16,.82)}
+.logo-pop[open]{animation:logopop .25s ease-out}
+@keyframes logopop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+</style>
+<dialog class="logo-pop" id="logoPop" aria-label="Kuber Associates logo">
+  <img src="kuber-logo.jpeg" width="1024" height="768" alt="Kuber Associates logo: Dealers of HR/CR Plates and Coils">
+</dialog>
+<script>
+(function(){
+  var link = document.querySelector(".top .logo");
+  var img = link && link.querySelector(".k");
+  var pop = document.getElementById("logoPop");
+  if (!img || !pop || !pop.showModal) return;
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "logo-btn";
+  btn.setAttribute("aria-label", "Enlarge logo");
+  link.parentNode.insertBefore(btn, link);
+  btn.appendChild(img);
+  btn.addEventListener("click", function(){ pop.showModal(); });
+  // a click anywhere (outside or on the big logo) closes it; Esc works too
+  pop.addEventListener("click", function(){ pop.close(); });
 })();
 </script>
 </body>
