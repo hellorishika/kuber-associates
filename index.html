@@ -12,7 +12,7 @@
 <meta property="og:title" content="Kuber Associates | Iron &amp; Steel Merchant &amp; Suppliers, Jaipur">
 <meta property="og:description" content="Think Trust, Think Kuber. Chequered plates, CR sheets, MS plates and HR sheets from 0.50 mm to 40 mm. Serving the market since 2006.">
 <meta property="og:image" content="img/facade.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='18'%20fill='%2312161C'/%3E%3Cpath%20d='M30%2026v48M30%2050l26-24M30%2050l28%2024'%20stroke='%23E2600C'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%20fill='none'/%3E%3C/svg%3E">
+<link rel="icon" type="image/jpeg" href="kuber-logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap">
@@ -93,8 +93,8 @@ h3{font-size:clamp(1.4rem,2.5vw,1.85rem)}
 .top .wrap{display:flex;align-items:center;gap:18px;height:74px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
 .logo .k{
-  width:40px;height:40px;flex:none;border-radius:9px;background:var(--ember);
-  display:grid;place-items:center;font-family:var(--ff-d);font-size:1.55rem;color:#fff;line-height:1;padding-top:3px;
+  width:80px;height:60px;flex:none;border-radius:9px;background:#fff;
+  object-fit:contain;padding:2px;
 }
 .logo .t{font-family:var(--ff-d);font-size:1.4rem;color:#fff;letter-spacing:.045em;line-height:1;display:block}
 .logo .s{
@@ -102,8 +102,8 @@ h3{font-size:clamp(1.4rem,2.5vw,1.85rem)}
   text-transform:uppercase;color:var(--steel);margin-top:3px;white-space:nowrap;
 }
 /* "Merchant & Suppliers" is a long descriptor — tighten it rather than let it wrap */
-@media (max-width:600px){.logo .s{font-size:8px;letter-spacing:.08em}}
-@media (max-width:380px){.logo .s{font-size:7.5px;letter-spacing:.05em}}
+@media (max-width:600px){.logo .s{font-size:8px;letter-spacing:.08em}.logo{gap:9px}.logo .k{width:64px;height:48px}}
+@media (max-width:380px){.logo .s{font-size:7.5px;letter-spacing:.05em}.logo .k{width:52px;height:39px}}
 .menu{display:none;gap:30px;margin-right:8px}
 @media (min-width:900px){.menu{display:flex}}
 .menu a{text-decoration:none;color:#C8CFD8;font-size:.95rem;font-weight:500;position:relative;padding:6px 0;transition:color .2s}
@@ -359,7 +359,7 @@ section{position:relative}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Kuber Associates home">
-      <span class="k" aria-hidden="true">K</span>
+      <img class="k" src="kuber-logo.jpeg" width="1024" height="768" alt="">
       <span>
         <span class="t">KUBER ASSOCIATES</span>
         <span class="s">Iron &amp; Steel Merchant &amp; Suppliers</span>
@@ -705,7 +705,7 @@ section{position:relative}
     <div class="fgrid">
       <div>
         <a class="logo" href="#top" style="margin-right:0">
-          <span class="k" aria-hidden="true">K</span>
+          <img class="k" src="kuber-logo.jpeg" width="1024" height="768" alt="">
           <span>
             <span class="t">KUBER ASSOCIATES</span>
             <span class="s">Iron &amp; Steel Merchant &amp; Suppliers</span>
